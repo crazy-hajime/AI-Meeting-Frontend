@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { MessageSquare, Video } from "lucide-react";
+import { Briefcase, MessageSquare, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -29,6 +29,19 @@ export default function SidebarNav({ isCollapsed }: SidebarNavProps) {
           >
             <MessageSquare className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
             {!isCollapsed && "新对话"}
+          </Button>
+        </Link>
+
+        <Link to={ROUTES.jobs}>
+          <Button
+            variant={isActive(ROUTES.jobs) ? "secondary" : "ghost"}
+            className={cn(
+              "w-full rounded-full",
+              isCollapsed ? "justify-center" : "justify-start",
+            )}
+          >
+            <Briefcase className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
+            {!isCollapsed && "岗位速览"}
           </Button>
         </Link>
 

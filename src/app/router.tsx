@@ -14,6 +14,7 @@ const MarketingHomePage = lazy(
   () => import("@/pages/marketing/MarketingHomePage"),
 );
 const ChatPage = lazy(() => import("@/pages/chat/ChatPage"));
+const JobListPage = lazy(() => import("@/pages/jobs/JobListPage"));
 const InterviewIntroPage = lazy(
   () => import("@/pages/interview/InterviewIntroPage"),
 );
@@ -53,6 +54,10 @@ export const appRoutes: RouteObject[] = [
       {
         element: <AuthGuard />,
         children: [
+          {
+            path: ROUTES.jobs,
+            element: withRouteSuspense(<JobListPage />),
+          },
           {
             path: ROUTES.interviewIntro,
             element: withRouteSuspense(<InterviewIntroPage />),
