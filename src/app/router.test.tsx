@@ -31,9 +31,9 @@ vi.mock("@/pages/auth/AuthPage", () => ({
   },
 }));
 
-vi.mock("@/pages/chat/ChatPage", () => ({
-  default: function MockChatPage() {
-    return <div>chat-page</div>;
+vi.mock("@/pages/jobs/JobListPage", () => ({
+  default: function MockJobListPage() {
+    return <div>job-list-page</div>;
   },
 }));
 
@@ -78,13 +78,13 @@ describe("appRoutes", () => {
     expect(screen.getByTestId("app-layout")).toBeDefined();
   });
 
-  it("loads authenticated chat routes lazily", async () => {
+  it("redirects the legacy chat route to the job list", async () => {
     const router = createMemoryRouter(appRoutes, {
       initialEntries: ["/chat/session-1"],
     });
 
     render(<RouterProvider router={router} />);
 
-    expect(await screen.findByText("chat-page")).toBeDefined();
+    expect(await screen.findByText("job-list-page")).toBeDefined();
   });
 });

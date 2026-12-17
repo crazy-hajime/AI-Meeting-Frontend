@@ -13,7 +13,6 @@ const AuthPage = lazy(() => import("@/pages/auth/AuthPage"));
 const MarketingHomePage = lazy(
   () => import("@/pages/marketing/MarketingHomePage"),
 );
-const ChatPage = lazy(() => import("@/pages/chat/ChatPage"));
 const JobListPage = lazy(() => import("@/pages/jobs/JobListPage"));
 const InterviewIntroPage = lazy(
   () => import("@/pages/interview/InterviewIntroPage"),
@@ -80,15 +79,15 @@ export const appRoutes: RouteObject[] = [
           },
           {
             path: `${ROUTES.chat}/:sessionId?`,
-            element: withRouteSuspense(<ChatPage />),
+            element: <Navigate to={ROUTES.jobs} replace />,
           },
           {
             path: ROUTES.questionBank,
-            element: <Navigate to={ROUTES.chat} replace />,
+            element: <Navigate to={ROUTES.jobs} replace />,
           },
           {
             path: ROUTES.questionBankManage,
-            element: <Navigate to={ROUTES.chat} replace />,
+            element: <Navigate to={ROUTES.jobs} replace />,
           },
         ],
       },
